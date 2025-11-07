@@ -1,0 +1,64 @@
+/* Page spacing (keeps nice gutters on all screens) */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    padding: 20px 24px;
+}
+
+
+/* Responsive grid: left-aligned, wraps automatically */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    /* ← responsive columns */
+    gap: 24px;
+    margin: 32px 0;
+    padding: 0;
+    /* you already have body padding */
+    justify-content: start;
+    /* ← keep cards starting from left */
+    max-width: none;
+    /* ← no artificial narrow width */
+}
+
+
+/* Card */
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .1);
+    padding: 20px;
+    text-align: center;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .15);
+}
+
+
+/* Image inside the card */
+
+.card img {
+    width: 100%;
+    /* fill card width responsively */
+    height: auto;
+    /* keep aspect ratio */
+    border-radius: 12px;
+    /* soft corners */
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+
+/* Optional: tighten layout on very large screens */
+
+@media (min-width: 1280px) {
+    .cards {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 28px;
+    }
+}
